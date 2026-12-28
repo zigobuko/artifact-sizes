@@ -54,8 +54,10 @@ curl -fL --progress-bar "https://github.com/$owner/$repo/releases/download/$tag/
 
 # Mount the password-protected DMG (no Finder window)
 mkdir "$mount_point"
-printf '%s' "$pass" | hdiutil attach "$temp_folder/$filename" -stdinpass -nobrowse -readonly \
-    -mountpoint "$mount_point" >/dev/null 2>&1 || fail "Can't open the DMG. Check the password."
+hdiutil_error=$(printf '%s' "$pass" | hdiutil attach "$temp_folder/$filename" -stdinpass -nobrowse -readonly \
+    -mountpoint "$mount_point" 2>&1 >/dev/null) \
+    || fail "Can't open the DMG. The password is wrong, or this macOS version can't read the DMG.
+$hdiutil_error"
 mounted=1
 
 app_file=$(find "$mount_point" -maxdepth 1 -type d -name "*.app" | head -n 1)
