@@ -1,0 +1,3 @@
+# Kept exactly as they are: the raw download must have Windows line endings in the .bat and Unix ones in the .sh.
+*.bat -text
+*.sh -text
